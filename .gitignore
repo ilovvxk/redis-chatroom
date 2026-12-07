@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 本地运行数据（Redis 可执行文件不入库，下载方式见 README）
+tools/redis/data/
+tools/redis/*.exe
+tools/redis/*.pdb
+tools/redis/*.dll
+tools/redis/*.log
+tools/redis/dump.rdb
+tools/redis/appendonly.aof
+
+# 环境变量与编辑器
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 测试产物（证据文件需要提交，故不忽略 docs/evidence）
+.pytest_cache/
