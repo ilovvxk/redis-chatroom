@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-07 19:49:09",
+  "mysql_message_count": 1568,
+  "redis_hot_count": 200,
+  "redis_hot_order_equal": true,
+  "hot_diff_count": 0,
+  "nickname_only_in_mysql": [],
+  "nickname_only_in_redis": [],
+  "archive_pending": 0,
+  "archive_processing": 0,
+  "stats_sent": 1568,
+  "stats_archived": 1568,
+  "stats_sent_match_mysql": true,
+  "counters_available": true,
+  "pass": true
+}

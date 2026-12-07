@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-07 19:46:16",
+  "duration_seconds": 12.9,
+  "checks": [
+    {
+      "code": "F1",
+      "name": "10 并发同名登录仅 1 次成功，账号表 1 行",
+      "pass": true,
+      "detail": "成功=1 账号行数=1"
+    },
+    {
+      "code": "F2",
+      "name": "删除令牌后访问聊天室跳回登录页",
+      "pass": true,
+      "detail": "登录=302 聊天室=200 删令牌后=302"
+    },
+    {
+      "code": "F3",
+      "name": "造 30 条数据后首屏显示最近 20 条",
+      "pass": true,
+      "detail": "渲染条数=20"
+    },
+    {
+      "code": "F4",
+      "name": "500 字上限 + 120 秒重复内容限流并提示剩余秒数",
+      "pass": true,
+      "detail": "首条=200 重复=429 剩余=120 501字=400 500字=200"
+    },
+    {
+      "code": "F5",
+      "name": "在线列表进出、登出清理与 10 分钟无活动离线",
+      "pass": true,
+      "detail": "登出前含A/B=True 登出后A消失=True 审计=1 超时清理=True"
+    },
+    {
+      "code": "F6",
+      "name": "历史游标分页不重不漏、每页 20 条、到最早一页有提示",
+      "pass": true,
+      "detail": "页数=16 每页条数=[20, 20, 20, 20, 20]... 重复=False 遗漏=False 最早页提示=True"
+    },
+    {
+      "code": "F7",
+      "name": "300 条后热窗口仍为 200 条，更早消息可从 MySQL 翻查",
+      "pass": true,
+      "detail": "热窗口=200 MySQL 总数=332 全部可翻查=True"
+    }
+  ],
+  "overall_pass": true
+}

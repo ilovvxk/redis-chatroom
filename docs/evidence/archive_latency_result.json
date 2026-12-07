@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-07 19:48:51",
+  "nickname": "lag-44128-9746",
+  "result": {
+    "samples": 20,
+    "avg_ms": 111.4,
+    "p95_ms": 136.0,
+    "max_ms": 139.9,
+    "threshold_ms": 3000
+  },
+  "pass": true
+}

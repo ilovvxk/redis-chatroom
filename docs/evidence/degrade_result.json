@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-07 19:49:54",
+  "mysql_port": 3307,
+  "login_status": 302,
+  "login_allowed_degraded": true,
+  "chat_status": 200,
+  "banner_visible": true,
+  "send_status": 200,
+  "send_allowed_degraded": true,
+  "history_status": 503,
+  "history_degrades": true,
+  "pass": true
+}

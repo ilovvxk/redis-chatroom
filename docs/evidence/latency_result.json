@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-07 19:48:11",
+  "nickname": "lat-44046-5235",
+  "before": {
+    "label": "空库阶段",
+    "samples": 50,
+    "avg_ms": 36.13,
+    "p95_ms": 67.48,
+    "max_ms": 380.21
+  },
+  "fill": {
+    "label": "批量写入阶段",
+    "samples": 1000,
+    "avg_ms": 34.5,
+    "p95_ms": 74.09,
+    "max_ms": 470.23
+  },
+  "after": {
+    "label": "1000 条历史后",
+    "samples": 50,
+    "avg_ms": 29.97,
+    "p95_ms": 47.38,
+    "max_ms": 102.43
+  },
+  "hot_window_length": 200,
+  "hot_window_limit": 200,
+  "pass": true
+}

@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-07 19:47:08",
+  "duration_seconds": 13.47,
+  "threads": 10,
+  "rounds": 10,
+  "login_race": [
+    {
+      "round": 1,
+      "nickname": "race1-44014-7257",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 2,
+      "nickname": "race2-44015-8270",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 3,
+      "nickname": "race3-44016-2354",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "nickname": "race4-44017-6454",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 5,
+      "nickname": "race5-44017-6086",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 6,
+      "nickname": "race6-44018-8613",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 7,
+      "nickname": "race7-44018-5373",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 8,
+      "nickname": "race8-44019-3360",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 9,
+      "nickname": "race9-44019-4454",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    },
+    {
+      "round": 10,
+      "nickname": "race10-44020-9929",
+      "threads": 10,
+      "success": 1,
+      "status_codes": {
+        "200": 9,
+        "302": 1
+      },
+      "account_rows": 1,
+      "pass": true
+    }
+  ],
+  "spam_race": {
+    "nickname": "spam-44021-5288",
+    "same_content_rounds": [
+      {
+        "round": 1,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 2,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 3,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 4,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 5,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 6,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 7,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 8,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 9,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      },
+      {
+        "round": 10,
+        "accepted": 1,
+        "rejected": 9,
+        "remaining_seconds": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "pass": true
+      }
+    ],
+    "different_content_rounds": [
+      {
+        "round": 1,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 2,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 3,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 4,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 5,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 6,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 7,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 8,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 9,
+        "accepted": 10,
+        "pass": true
+      },
+      {
+        "round": 10,
+        "accepted": 10,
+        "pass": true
+      }
+    ]
+  },
+  "overall_pass": true
+}

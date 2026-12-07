@@ -1,0 +1,24 @@
+{
+  "mysql_accounts": 23,
+  "redis_nicknames": 23,
+  "nickname_only_in_mysql": [],
+  "nickname_only_in_redis": [],
+  "mysql_latest_messages": 200,
+  "redis_hot_messages": 200,
+  "hot_order_equal": true,
+  "hot_diff_count": 0,
+  "redis_hot_capacity": 200,
+  "generated_at": "2026-12-07 19:49:27",
+  "flushed": true,
+  "flushed_remaining_keys": 0,
+  "session_invalid_after_flush": true,
+  "session_check": {
+    "chat_status": 302,
+    "api_status": 401
+  },
+  "before_flush": {
+    "accounts": 23,
+    "messages": 1571
+  },
+  "pass": true
+}
