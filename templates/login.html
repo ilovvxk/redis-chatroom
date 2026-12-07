@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>进入聊天室 · 内部聊天室</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="brand">
+      <div class="brand-mark">聊</div>
+      <div>
+        <h1>内部聊天室</h1>
+        <p class="brand-sub">Redis 热区 + MySQL 持久 · 50 人以内</p>
+      </div>
+    </div>
+
+    {% if expired %}
+    <div class="alert alert-info">登录状态已失效，请重新输入昵称进入。</div>
+    {% endif %}
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('main.login') }}" class="login-form" autocomplete="off">
+      <label for="nickname">昵称</label>
+      <input id="nickname" name="nickname" maxlength="{{ max_nickname }}"
+             placeholder="1-32 个字符，例如：小明" required autofocus>
+      <div class="field-hint">
+        <span>昵称唯一注册；在线时同名无法重复进入</span>
+        <span id="nick-counter">0/{{ max_nickname }}</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">进入聊天室</button>
+    </form>
+
+    <ul class="login-notes">
+      <li>最近 200 条消息保留在 Redis，更早消息从 MySQL 翻查</li>
+      <li>30 分钟无操作自动退出；10 分钟无活动视为离线</li>
+      <li>同一昵称 120 秒内不能重复发送相同内容</li>
+    </ul>
+  </main>
+
+  <script>
+    const input = document.getElementById('nickname');
+    const counter = document.getElementById('nick-counter');
+    const max = {{ max_nickname }};
+    input.addEventListener('input', () => {
+      counter.textContent = input.value.length + '/' + max;
+    });
+  </script>
+</body>
+</html>

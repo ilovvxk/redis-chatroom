@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公共频道 · 内部聊天室</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="chat-body"
+      data-nickname="{{ nickname }}"
+      data-heartbeat="{{ heartbeat_seconds }}"
+      data-max-content="{{ max_content }}"
+      data-page-size="{{ page_size }}">
+<div class="app">
+  <aside class="sidebar">
+    <div class="room-id">
+      <div class="brand-mark small">聊</div>
+      <div>
+        <strong>内部聊天室</strong>
+        <span class="room-meta">Redis 热区 · MySQL 冷区</span>
+      </div>
+    </div>
+
+    <div class="online-block">
+      <div class="online-title">
+        <span>在线用户</span>
+        <span class="pill" id="online-count">{{ online|length }}</span>
+      </div>
+      <ul class="online-list" id="online-list">
+        {% for name in online %}
+        <li class="online-item {% if name == nickname %}self{% endif %}">
+          <span class="dot"></span>{{ name }}{% if name == nickname %}<em>我</em>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="muted online-hint">10 分钟无活动自动离线</p>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="me">
+        <span class="avatar">{{ nickname[0] }}</span>
+        <div>
+          <strong>{{ nickname }}</strong>
+          <span class="muted">{{ token_minutes }} 分钟滑动会话</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="logout-btn">退出</button>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <div>
+        <h1>公共频道</h1>
+        <p class="muted">消息实时同步 · 向上翻看历史</p>
+      </div>
+      <span class="status-pill">
+        <span class="dot"></span><span id="online-count-top">{{ online|length }}</span> 人在线
+      </span>
+    </header>
+
+    <div class="banner" id="degraded-banner" {% if not degraded %}hidden{% endif %}>
+      MySQL 暂不可用：消息已写入 Redis 并排队等待归档，历史查询与登录审计会在恢复后补齐。
+    </div>
+
+    <section class="messages" id="messages" aria-live="polite">
+      <div class="history-bar">
+        <button class="btn btn-ghost" id="load-older">加载更早的消息</button>
+      </div>
+      <div id="message-list">
+        {% for m in messages %}
+        <article class="msg {% if m.nickname == nickname %}mine{% endif %}"
+                 data-idem="{{ m.idem_key }}" data-ts="{{ m.sent_at }}">
+          <div class="msg-meta"><span class="who">{{ m.nickname }}</span><time>{{ m.sent_at|hhmm }}</time></div>
+          <div class="msg-text">{{ m.content }}</div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if not messages %}
+      <div class="empty" id="empty-tip">还没有消息，说点什么吧。</div>
+      {% endif %}
+    </section>
+
+    <footer class="composer">
+      <textarea id="composer" rows="1" maxlength="{{ max_content }}"
+                placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+      <div class="composer-foot">
+        <span class="muted" id="char-counter">0/{{ max_content }}</span>
+        <button class="btn btn-primary" id="send-btn">发送</button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
