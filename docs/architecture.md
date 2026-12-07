@@ -170,12 +170,12 @@ flowchart TB
 .\.venv\Scripts\python scripts\consistency_check.py   # 对账：差异 0
 ```
 
-`recovery_demo.py` 的实测结果：清空后会话立即失效（页面 302、接口 401），重建 24 个昵称与最近 200 条，昵称差异 0、热窗口顺序一致、差异条数 0。
-`consistency_result.json` 显示 1573 条消息时，`chat:stats:sent = 1573`、`archived = 1573`、MySQL 计数 = 1573，pending/processing 均为 0。
+`recovery_demo.py` 的实测结果：清空后会话立即失效（页面 302、接口 401），重建 23 个昵称与最近 200 条，昵称差异 0、热窗口顺序一致、差异条数 0。
+`consistency_result.json` 显示 1568 条消息时，`chat:stats:sent = 1568`、`archived = 1568`、MySQL 计数 = 1568，pending/processing 均为 0。
 
 ## 7. 为什么不能只用 Redis（A4）
 
-1. **唯一性约束**：Redis Set 只能保证“运行期间”的唯一；清空/丢失后无法自证，且没有类似唯一索引的事务级裁决。MySQL `uk_nickname` 是最终裁决，实测重建后账号表 24 行、昵称集合 24 个，差异 0。
+1. **唯一性约束**：Redis Set 只能保证“运行期间”的唯一；清空/丢失后无法自证，且没有类似唯一索引的事务级裁决。MySQL `uk_nickname` 是最终裁决，实测重建后账号表 23 行、昵称集合 23 个，差异 0。
 2. **历史翻查**：当前已有 1573 条消息，若长期运行会无限增长；Redis List 只能保存最近 200 条，深分页需要主键游标与稳定索引，MySQL 的 `PRIMARY` / `idx_sent_at` 直接支持，缓存任意历史页既不经济也无法保证不重不漏。
 3. **内存成本**：200 条热消息 + 24 个昵称 + 在线状态共占用约 **968KB** Redis 内存；若把 1573 条历史全部放入 Redis，内存随消息量线性增长，128MB 上限下会触发淘汰，且 Redis 内存单价远高于磁盘。
 4. **附加理由**：审计日志需要长期留存与按昵称+时间检索；Redis 无跨 key 事务与复杂查询能力，不适合作为审计与账号的权威存储。

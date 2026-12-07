@@ -52,7 +52,7 @@
 | N1 | 并发下昵称唯一、限流准确 | 10 线程 × 10 轮：每轮登录成功 1 次、重复内容接受 1 条拒绝 9 条，全部 PASS |
 | N2 | 发送接口 P95 ≤100ms，且不随历史增长 | 空库 P95 67.48ms；累计 1000 条后 P95 47.38ms |
 | N3 | 消息发送到出现在 MySQL ≤3s | 平均 111.4ms，P95 136.0ms，最大 139.9ms |
-| N4 | 清空 Redis 可脚本重建，恢复后与 MySQL 一致 | 会话失效（302/401），重建 24 个昵称 + 200 条热消息，差异 0 |
+| N4 | 清空 Redis 可脚本重建，恢复后与 MySQL 一致 | 会话失效（302/401），重建 23 个昵称 + 200 条热消息，差异 0 |
 
 ## 三、系统架构设计
 
@@ -215,17 +215,17 @@ if not r.set(keys.spam(nickname, digest), "1", nx=True, ex=120):
 `python scripts/consistency_check.py`：
 
 ```
-MySQL 消息总数：1573
+MySQL 消息总数：1568
 Redis 热窗口：200 条，顺序一致=True，差异=0
 归档队列：pending=0 processing=0
-计数器：sent=1573 archived=1573
+计数器：sent=1568 archived=1568
 昵称集合差异：MySQL 独有=[] Redis 独有=[]
 结论：PASS
 ```
 
 ### 6.6 清空 Redis 恢复（N4）
 
-`python scripts/recovery_demo.py`：清空后 `dbsize=0`，原会话访问页面 302、接口 401；执行重建后恢复 24 个昵称与最近 200 条消息，昵称差异 0、热窗口顺序一致、差异 0。证据：`docs/evidence/recovery_result.json`。
+`python scripts/recovery_demo.py`：清空后 `dbsize=0`，原会话访问页面 302、接口 401；执行重建后恢复 23 个昵称与最近 200 条消息，昵称差异 0、热窗口顺序一致、差异 0。证据：`docs/evidence/recovery_result.json`。
 
 ## 七、故障演练
 
@@ -279,7 +279,7 @@ Redis 热窗口：200 条，顺序一致=True，差异=0
 
 | 维度 | 只用 Redis | 本项目双库 |
 | --- | --- | --- |
-| 唯一性 | 内存态 Set，清空/故障后无最终裁决，无事务级唯一约束 | MySQL `uk_nickname` 兜底，重建后可验证 24 行一致 |
+| 唯一性 | 内存态 Set，清空/故障后无最终裁决，无事务级唯一约束 | MySQL `uk_nickname` 兜底，重建后可验证 23 行一致 |
 | 历史翻查 | 只保留 200 条；全量保存则无限增长，深分页无索引 | MySQL 主键游标分页，1573 条查询稳定 |
 | 内存成本 | 1573 条约 968KB 仅热区，全量存 Redis 随消息线性增长，128MB 下会淘汰 | 历史在磁盘，Redis 恒定 ≈1MB |
 | 审计与查询 | 无跨 key 事务、无复杂检索 | 审计表按昵称+时间索引长期留存 |

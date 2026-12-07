@@ -115,9 +115,9 @@ powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 | N1 | 并发正确性 | 10 线程 x 10 轮：每轮登录成功 1 次、限流接受 1 条，全部 PASS（`concurrency_result.json`） |
 | N2 | 发送接口 P95 < 100ms，不随历史增长 | 空库 P95 **67.5ms**，1000 条后 P95 **47.4ms**（`latency_result.json`） |
 | N3 | 发送到 MySQL ≤ 3s | 平均 **111ms**，P95 **136ms**，最大 **140ms**（`archive_latency_result.json`） |
-| N4 | 清空 Redis 可重建，差异 0 | 会话失效（302/401），重建 24 个昵称 + 最近 200 条，差异 **0**（`recovery_result.json`） |
+| N4 | 清空 Redis 可重建，差异 0 | 会话失效（302/401），重建 23 个昵称 + 最近 200 条，差异 **0**（`recovery_result.json`） |
 
-其他证据：`consistency_result.json`（1573 条消息、计数器与 MySQL 完全一致）、`degrade_result.json`（MySQL 不可用时登录/发送放行、页面提示、历史 503）。
+其他证据：`consistency_result.json`（1568 条消息、计数器与 MySQL 完全一致）、`degrade_result.json`（MySQL 不可用时登录/发送放行、页面提示、历史 503）。
 
 ## 常用脚本
 
