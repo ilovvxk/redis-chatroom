@@ -7,6 +7,7 @@
 | 架构类型 | 分层单体 + 旁路缓存（Cache-Aside）+ 热冷分层（Hot-Cold Tiering） |
 | 技术栈 | Python 3.13、Flask 3.1、Redis 5.0.14、MySQL 8.0、redis-py、PyMySQL、DBUtils |
 | 运行地址 | <http://127.0.0.1:5000> |
+| 代码仓库 | <https://github.com/ilovvxk/redis-chatroom> |
 | 代码与设计 | `README.md`、`docs/architecture.md`、`docs/evidence/*.json` |
 
 ## 摘要
@@ -330,6 +331,14 @@ powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 ## 附录 C：D4 截图清单
 
 1. Trae 编辑器 + 内置终端运行验收脚本的截图；
-2. 源代码管理面板中 6 次以上提交记录；
+2. 源代码管理面板中提交记录；
 3. GitHub 仓库首页（README 与目录）；
 4. 与 AI 的关键对话记录（需求拆解、RESP3 兼容问题排查）。
+
+### 迭代与推送记录
+
+| 推送 | 内容 |
+| --- | --- |
+| 第 1 次 | 初始化分层代码、SQL、页面、验证脚本与首轮验收证据（8 个提交） |
+| 第 2 次 | 简化 D4 提交说明，补充仓库地址与截图清单 |
+| 第 3 次 | 报告补充代码仓库地址与迭代、推送记录 |
