@@ -155,16 +155,9 @@ powershell -ExecutionPolicy Bypass -File scripts/start_web.ps1
 
 ## D4 过程证据（需本机补拍）
 
-代码仓库中已包含终端运行输出与 `docs/evidence/*.json`，以下截图需在 Trae 中自行补拍后放入报告：
+代码仓库：<https://github.com/ilovvxk/redis-chatroom>。仓库中已包含终端运行产物 `docs/evidence/*.json`，以下截图需在 Trae 中自行补拍后放入报告：
 
 1. 代码编辑界面 + 内置终端运行 `acceptance_test.py` 的截图；
-2. 源代码管理面板中 6 次以上提交记录的截图；
+2. 源代码管理面板中提交记录的截图；
 3. GitHub 仓库首页（README 渲染、目录结构）截图；
 4. 与 AI 的关键对话记录截图（需求拆解、故障排查）。
-
-GitHub 上传前请先创建公开仓库，然后：
-
-```powershell
-& 'C:\Users\xk621\.local\mingit\cmd\git.exe' remote add origin <你的仓库地址>
-& 'C:\Users\xk621\.local\mingit\cmd\git.exe' push -u origin main
-```
